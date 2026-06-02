@@ -136,7 +136,7 @@ SELECT * FROM curso_estudiante;
 ## Capturas de pantalla
 
 <img width="921" height="778" alt="image" src="https://github.com/user-attachments/assets/67117082-63c2-4cc4-b77d-7e508d39b040" />
-<img width="921" height="778" alt="image" src="https://github.com/user-attachments/assets/1c60125f-54a7-4dc3-ae0a-ea8bc245f9ac" />
+<img width="921" height="383" alt="image" src="https://github.com/user-attachments/assets/46da03f0-2385-4392-8dcc-f38b8ce784b8" />
 <img width="1036" height="582" alt="image" src="https://github.com/user-attachments/assets/039c796e-cf9a-4666-b3f9-5d529d1b7b80" />
 <img width="1036" height="582" alt="image" src="https://github.com/user-attachments/assets/b0bd7645-7718-4b3f-b09e-47bad445774d" />
 <img width="995" height="559" alt="image" src="https://github.com/user-attachments/assets/f47b6460-5eca-4202-afba-97bafab5e8ac" />
