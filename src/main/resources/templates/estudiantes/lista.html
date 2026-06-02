@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Estudiantes</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Estudiantes</h1>
+    <a th:href="@{/estudiantes/nuevo}" class="btn btn-primary">+ Nuevo Estudiante</a>
+    <a th:href="@{/cursos}" class="btn btn-secondary">Ver Cursos</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Email</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="est : ${estudiantes}">
+            <td th:text="${est.id}"></td>
+            <td th:text="${est.nombre}"></td>
+            <td th:text="${est.apellido}"></td>
+            <td th:text="${est.email}"></td>
+            <td>
+                <a th:href="@{/estudiantes/{id}/editar(id=${est.id})}" class="btn btn-warning">Editar</a>
+                <a th:href="@{/estudiantes/{id}/eliminar(id=${est.id})}" class="btn btn-danger">Eliminar</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(estudiantes)}">
+            <td colspan="5">No hay estudiantes registrados.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

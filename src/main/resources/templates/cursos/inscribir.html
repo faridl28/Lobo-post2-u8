@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscribir Estudiante</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Inscribir en: <span th:text="${curso.nombre}"></span></h1>
+    <p>Créditos: <strong th:text="${curso.creditos}"></strong></p>
+
+    <h2>Estudiantes ya inscritos</h2>
+    <table th:if="${!curso.estudiantes.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Acción</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="est : ${curso.estudiantes}">
+            <td th:text="${est.nombre + ' ' + est.apellido}"></td>
+            <td th:text="${est.email}"></td>
+            <td>
+                <form th:action="@{/cursos/{cId}/desinscribir/{eId}(cId=${curso.id}, eId=${est.id})}"
+                      method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-danger">Desinscribir</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:if="${curso.estudiantes.isEmpty()}">No hay estudiantes inscritos aún.</p>
+
+    <h2>Inscribir nuevo estudiante</h2>
+    <table th:if="${!#lists.isEmpty(estudiantes)}">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Acción</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="est : ${estudiantes}"
+            th:unless="${curso.estudiantes.contains(est)}">
+            <td th:text="${est.nombre + ' ' + est.apellido}"></td>
+            <td th:text="${est.email}"></td>
+            <td>
+                <form th:action="@{/cursos/{cId}/inscribir/{eId}(cId=${curso.id}, eId=${est.id})}"
+                      method="post">
+                    <button type="submit" class="btn btn-success">Inscribir</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(estudiantes)}">No hay estudiantes disponibles.</p>
+
+    <a th:href="@{/cursos}" class="btn btn-secondary">Volver</a>
+</div>
+</body>
+</html>

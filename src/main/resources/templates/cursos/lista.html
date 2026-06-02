@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Cursos</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Cursos</h1>
+    <a th:href="@{/cursos/nuevo}" class="btn btn-primary">+ Nuevo Curso</a>
+    <a th:href="@{/estudiantes}" class="btn btn-secondary">Ver Estudiantes</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Créditos</th>
+            <th>Estudiantes inscritos</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="curso : ${cursos}">
+            <td th:text="${curso.id}"></td>
+            <td th:text="${curso.nombre}"></td>
+            <td th:text="${curso.creditos}"></td>
+            <td th:text="${curso.estudiantes.size()}"></td>
+            <td>
+                <a th:href="@{/cursos/{id}/inscribir(id=${curso.id})}" class="btn btn-success">Inscribir</a>
+                <form th:action="@{/cursos/{id}/eliminar(id=${curso.id})}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-danger"
+                            onclick="return confirm('¿Eliminar este curso?')">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(cursos)}">
+            <td colspan="5">No hay cursos registrados.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
